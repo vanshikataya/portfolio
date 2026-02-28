@@ -78,9 +78,78 @@ export const myProjects = [
       },
     ],
   },
- 
-    
-  
+  {
+    title: 'Real-Time Chat App',
+    desc: 'A full-stack real-time messaging application with instant message delivery, online presence indicators, and a sleek dark-themed interface. Built to handle concurrent users seamlessly with WebSocket connections.',
+    subdesc: 'Developed using React, Node.js, Socket.io, and MongoDB — this project sharpened my skills in real-time communication, state management, and building scalable backend architectures.',
+    href: 'https://www.example.com',
+    texture: '/textures/project/project2.mp4',
+    logo: '/assets/project-logo2.png',
+    logoStyle: {
+      backgroundColor: '#13202F',
+      border: '0.2px solid #17293E',
+      boxShadow: '0px 0px 60px 0px #2F6DB54D',
+    },
+    spotlight: '/assets/spotlight2.png',
+    tags: [
+      {
+        id: 1,
+        name: 'React.js',
+        path: '/assets/react.svg',
+      },
+      {
+        id: 2,
+        name: 'TailwindCSS',
+        path: 'assets/tailwindcss.png',
+      },
+      {
+        id: 3,
+        name: 'TypeScript',
+        path: '/assets/typescript.png',
+      },
+      {
+        id: 4,
+        name: 'Framer Motion',
+        path: '/assets/framer.png',
+      },
+    ],
+  },
+  {
+    title: 'AI Image Generator',
+    desc: 'An AI-powered image generation tool that transforms text prompts into stunning visuals. Features a gallery of community creations, prompt suggestions, and one-click download functionality.',
+    subdesc: 'Built with React, TailwindCSS, and integrated with the OpenAI DALL-E API — this project was a deep dive into working with AI APIs, handling async operations, and creating intuitive creative tools.',
+    href: 'https://www.example.com',
+    texture: '/textures/project/project3.mp4',
+    logo: '/assets/project-logo3.png',
+    logoStyle: {
+      backgroundColor: '#1A1A2E',
+      border: '0.2px solid #252550',
+      boxShadow: '0px 0px 60px 0px #6348994D',
+    },
+    spotlight: '/assets/spotlight3.png',
+    tags: [
+      {
+        id: 1,
+        name: 'React.js',
+        path: '/assets/react.svg',
+      },
+      {
+        id: 2,
+        name: 'TailwindCSS',
+        path: 'assets/tailwindcss.png',
+      },
+      {
+        id: 3,
+        name: 'TypeScript',
+        path: '/assets/typescript.png',
+      },
+      {
+        id: 4,
+        name: 'Framer Motion',
+        path: '/assets/framer.png',
+      },
+    ],
+  },
 ];
 
 export const calculateSizes = (isSmall, isMobile, isTablet) => {
@@ -97,29 +166,26 @@ export const calculateSizes = (isSmall, isMobile, isTablet) => {
 export const workExperiences = [
   {
     id: 1,
-    name: 'Framer',
-    pos: 'Lead Web Developer',
-    duration: '2022 - Present',
-    title: "Framer serves as my go-to tool for creating interactive prototypes. I use it to bring designs to  life, allowing stakeholders to experience the user flow and interactions before development.",
-    icon: '/assets/framer.svg',
+    name: 'Little Move',
+    pos: 'Frontend Developer Intern – UI & Map Interface',
+    duration: 'July 2025 – August 2025 | Remote',
+    title: "Designed and developed a responsive, user-friendly map interface using React.js and Tailwind CSS. Built static route visualization components for a school tracking dashboard. Improved UI/UX consistency across devices, increasing responsiveness by approximately 45%. Collaborated in a 2-member agile team with regular standups and weekly progress reviews. Contributed to coordinate-based simulation tools to support future GPS and AI integration.",
+    icon: '/assets/littlemove.svg',
     animation: 'victory',
-  },
-  {
-    id: 2,
-    name: 'Figma',
-    pos: 'Web Developer',
-    duration: '2020 - 2022',
-    title: "Figma is my collaborative design platform of choice. I utilize it to work seamlessly with team members and clients, facilitating real-time feedback and design iterations. Its cloud-based.",
-    icon: '/assets/figma.svg',
-    animation: 'clapping',
-  },
-  {
-    id: 3,
-    name: 'Notion',
-    pos: 'Junior Web Developer',
-    duration: '2019 - 2020',
-    title: "Notion helps me keep my projects organized. I use it for project management, task tracking, and as a central hub for documentation, ensuring that everything from design notes to.",
-    icon: '/assets/notion.svg',
-    animation: 'salute',
+    texture: '/textures/project/project1.mp4',
+    spotlight: '/assets/spotlight1.png',
+    logoStyle: {
+      backgroundColor: '#2A1816',
+      border: '0.2px solid #36201D',
+      boxShadow: '0px 0px 60px 0px #AA3C304D',
+    },
+    tags: [
+      { id: 1, name: 'React.js', path: '/assets/react.svg' },
+      { id: 2, name: 'Tailwind CSS', path: '/assets/tailwindcss.png' },
+      { id: 3, name: 'Google Maps API', path: '/assets/googlemaps.svg' },
+      { id: 4, name: 'JavaScript', path: '/assets/javascript.svg' },
+      { id: 5, name: 'Figma', path: '/assets/figma.svg' },
+      { id: 6, name: 'Git', path: '/assets/git.svg' },
+    ],
   },
 ];

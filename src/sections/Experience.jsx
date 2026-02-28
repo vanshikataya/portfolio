@@ -1,61 +1,89 @@
-/*import { Suspense, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Center, OrbitControls } from '@react-three/drei';
 
-import Developer from '../components/Developer.jsx';
-import CanvasLoader from '../components/Loading.jsx';
 import { workExperiences } from '../constants/index.js';
+import CanvasLoader from '../components/Loading.jsx';
+import DemoComputer from '../components/DemoComputer.jsx';
+
+const experienceCount = workExperiences.length;
 
 const WorkExperience = () => {
-  const [animationName, setAnimationName] = useState('idle');
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const handleNavigation = (direction) => {
+    setSelectedIndex((prevIndex) => {
+      if (direction === 'previous') {
+        return prevIndex === 0 ? experienceCount - 1 : prevIndex - 1;
+      } else {
+        return prevIndex === experienceCount - 1 ? 0 : prevIndex + 1;
+      }
+    });
+  };
+
+  useGSAP(() => {
+    gsap.fromTo('.expAnimatedText', { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.2, ease: 'power2.inOut' });
+  }, [selectedIndex]);
+
+  const current = workExperiences[selectedIndex];
 
   return (
     <section className="c-space my-20" id="work">
-      <div className="w-full text-white-600">
-        <p className="head-text">My Work Experience</p>
+      <p className="head-text">My Work Experience</p>
 
-        <div className="work-container">
-          <div className="work-canvas">
-            <Canvas>
-              <ambientLight intensity={7} />
-              <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-              <directionalLight position={[10, 10, 10]} intensity={1} />
-              <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
-
-              <Suspense fallback={<CanvasLoader />}>
-                <Developer position-y={-3} scale={3} animationName={animationName} />
-              </Suspense>
-            </Canvas>
+      <div className="grid lg:grid-cols-2 grid-cols-1 mt-12 gap-5 w-full">
+        <div className="flex flex-col gap-5 relative sm:p-10 py-10 px-5 shadow-2xl shadow-black-200">
+          <div className="absolute top-0 right-0">
+            <img src={current.spotlight} alt="spotlight" className="w-full h-96 object-cover rounded-xl" />
           </div>
 
-          <div className="work-content">
-            <div className="sm:py-10 py-5 sm:px-5 px-2.5">
-              {workExperiences.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => setAnimationName(item.animation.toLowerCase())}
-                  onPointerOver={() => setAnimationName(item.animation.toLowerCase())}
-                  onPointerOut={() => setAnimationName('idle')}
-                  className="work-content_container group">
-                  <div className="flex flex-col h-full justify-start items-center py-2">
-                    <div className="work-content_logo">
-                      <img className="w-full h-full" src={item.icon} alt="" />
-                    </div>
+          <div className="p-3 backdrop-filter backdrop-blur-3xl w-fit rounded-lg" style={current.logoStyle}>
+            <img className="w-10 h-10 shadow-sm" src={current.icon} alt="logo" />
+          </div>
 
-                    <div className="work-content_bar" />
-                  </div>
+          <div className="flex flex-col gap-5 text-white-600 my-5">
+            <p className="text-white text-2xl font-semibold expAnimatedText">{current.name}</p>
+            <p className="text-white-500 text-lg expAnimatedText">{current.pos} &mdash; {current.duration}</p>
+            <p className="expAnimatedText">{current.title}</p>
+          </div>
 
-                  <div className="sm:p-5 px-2.5 py-5">
-                    <p className="font-bold text-white-800">{item.name}</p>
-                    <p className="text-sm mb-5">
-                      {item.pos} -- <span>{item.duration}</span>
-                    </p>
-                    <p className="group-hover:text-white transition-all ease-in-out duration-500">{item.title}</p>
-                  </div>
+          <div className="flex items-center justify-between flex-wrap gap-5">
+            <div className="flex items-center gap-3">
+              {current.tags.map((tag, index) => (
+                <div key={index} className="tech-logo">
+                  <img src={tag.path} alt={tag.name} />
                 </div>
               ))}
             </div>
           </div>
+
+          {experienceCount > 1 && (
+            <div className="flex justify-between items-center mt-7">
+              <button className="arrow-btn" onClick={() => handleNavigation('previous')}>
+                <img src="/assets/left-arrow.png" alt="left arrow" />
+              </button>
+              <button className="arrow-btn" onClick={() => handleNavigation('next')}>
+                <img src="/assets/right-arrow.png" alt="right arrow" className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="border border-black-300 bg-black-200 rounded-lg h-96 md:h-full">
+          <Canvas>
+            <ambientLight intensity={Math.PI} />
+            <directionalLight position={[10, 10, 5]} />
+            <Center>
+              <Suspense fallback={<CanvasLoader />}>
+                <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
+                  <DemoComputer texture={current.texture} />
+                </group>
+              </Suspense>
+            </Center>
+            <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} />
+          </Canvas>
         </div>
       </div>
     </section>
@@ -63,4 +91,3 @@ const WorkExperience = () => {
 };
 
 export default WorkExperience;
-*/
