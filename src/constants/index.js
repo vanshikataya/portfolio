@@ -82,7 +82,7 @@ export const myProjects = [
     title: 'Uber Clone – RideFlow',
     desc: 'A full-stack Uber clone with separate User & Captain flows, real-time ride tracking via Socket.IO, live Leaflet maps, JWT role-based auth with token blacklisting, and dynamic fare estimation per vehicle type.',
     subdesc: 'Built with React 19, Node.js, Express 5, MongoDB, and Socket.IO — featuring geospatial captain matching, OTP ride verification, and geocoding with server-side caching.',
-    href: 'https://www.example.com',
+    href: 'http://50.17.59.55:8080/',
     texture: '/textures/project/project2.mp4',
     logo: '/assets/uber.svg',
     logoStyle: {
@@ -118,7 +118,7 @@ export const myProjects = [
     title: 'AI Data Dictionary & SQL Copilot',
     desc: 'An intelligent backend that auto-documents database schemas and enables natural language querying over structured data using RAG with vector embeddings, dynamic SQL generation, and data profiling.',
     subdesc: 'Built with Python, FastAPI, PostgreSQL, pgvector, and Docker — featuring conversational memory, background ingestion pipelines, and Redis/Celery for async task processing.',
-    href: 'https://www.example.com',
+    href: 'http://50.17.59.55/login',
     texture: '/textures/project/project3.mp4',
     logo: '/assets/sqlcopilot.svg',
     logoStyle: {
